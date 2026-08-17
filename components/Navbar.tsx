@@ -8,6 +8,7 @@ import { motion, AnimatePresence } from "framer-motion";
 
 const navLinks = [
   { name: "Trang chủ", href: "/" },
+  { name: "Luyện phát âm AI", href: "/english/speech-teech" },
   { name: "Giới thiệu", href: "#about" },
   { name: "Ngành học", href: "#categories" },
   { name: "Khóa học", href: "#courses" },

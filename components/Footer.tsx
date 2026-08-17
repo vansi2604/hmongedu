@@ -74,6 +74,7 @@ export function Footer() {
 
         <div className="pt-8 border-t border-zinc-800 text-center text-sm">
           <p>© {new Date().getFullYear()} HmongEdu. Tất cả quyền được bảo lưu.</p>
+          <p>Sản phẩm vẫn đang trong quá trình phát triển thử nghiệm và demo</p>
         </div>
       </div>
     </footer>
