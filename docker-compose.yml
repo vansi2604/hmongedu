@@ -1,0 +1,46 @@
+services:
+  # 1. Database
+  postgres:
+    image: postgres:16
+    container_name: hmongedu-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: hmongedu
+      POSTGRES_PASSWORD: hmongedu_dev_password
+      POSTGRES_DB: hmongedu
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # 2. Backend FastAPI
+  backend:
+    build: ./backend
+    container_name: hmongedu-backend
+    restart: unless-stopped
+    depends_on:
+      - postgres
+    environment:
+      DATABASE_URL: postgresql://hmongedu:hmongedu_dev_password@postgres:5432/hmongedu
+      ENVIRONMENT: development
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+    ports:
+      - "8000:8000"
+
+  # 3. Frontend Next.js
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8000/api
+    container_name: hmongedu-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000/api
+    ports:
+      - "3000:3000"
+
+volumes:
+  postgres_data:
